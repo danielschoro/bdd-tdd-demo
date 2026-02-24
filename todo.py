@@ -12,5 +12,8 @@ class TodoList:
                 return
         raise ValueError(f"Item not found: {item}")
 
+    def delete(self, item: str) -> None:
+        self._items = [entry for entry in self._items if entry["item"] != item]
+
     def list(self) -> list[dict[str, str]]:
         return list(self._items)

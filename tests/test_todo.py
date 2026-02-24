@@ -26,3 +26,13 @@ def test_list_todos_with_status():
         {"item": "Clean house", "status": "pending"},
         {"item": "Walk the dog", "status": "done"},
     ]
+
+
+def test_delete_todo():
+    todo_list = TodoList()
+    todo_list.add("Buy milk")
+    todo_list.add("Call dentist")
+    todo_list.delete("Buy milk")
+    items = [entry["item"] for entry in todo_list.list()]
+    assert "Buy milk" not in items
+    assert "Call dentist" in items

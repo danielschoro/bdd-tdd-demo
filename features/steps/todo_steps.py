@@ -37,6 +37,17 @@ def step_list_todos(context):
     context.result = context.todo_list.list()
 
 
+@when('I delete "{item}"')
+def step_delete_todo(context, item):
+    context.todo_list.delete(item)
+
+
+@then('the todo list should not contain "{item}"')
+def step_todo_list_should_not_contain(context, item):
+    items = [entry["item"] for entry in context.todo_list.list()]
+    assert item not in items, f"'{item}' unexpectedly found in {items}"
+
+
 @then('the todo list should contain "{item}"')
 def step_todo_list_should_contain(context, item):
     items = [entry["item"] for entry in context.todo_list.list()]
